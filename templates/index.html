@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobConnect Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="navbar">
+            <div class="logo">Job<span>Connect</span> Pro</div>
+            <nav>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="#">Find Jobs</a>
+                <a href="#">Companies</a>
+                <a href="#">Career Tools</a>
+                <a href="#">About</a>
+            </nav>
+            <div class="auth-buttons">
+                <a href="{{ url_for('login') }}" class="signin">Sign In</a>
+                <a href="{{ url_for('signup') }}" class="get-started">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Find Your Dream Career</h1>
+        <p>Connect with top employers, discover amazing opportunities, and build your future with our AI-powered job matching platform</p>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" placeholder="Job title or keyword">
+            <input type="text" placeholder="Location">
+            <select>
+                <option>All Categories</option>
+                <option>IT</option>
+                <option>Engineering</option>
+                <option>Marketing</option>
+            </select>
+            <button>Search Jobs</button>
+        </div>
+
+        <!-- Buttons -->
+        <div class="action-buttons">
+            <button class="browse">Browse Jobs</button>
+            <button class="post">Post a Job</button>
+        </div>
+    </section>
+
+</body>
+</html>

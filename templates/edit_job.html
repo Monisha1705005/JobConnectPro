@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+  <h2>Edit Job</h2>
+
+  <form method="POST" enctype="multipart/form-data" action="{{ url_for('edit_job', job_id=job.id) }}">
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input class="form-control" name="title" value="{{ job.title }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Company</label>
+      <input class="form-control" name="company" value="{{ job.company }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Location</label>
+      <input class="form-control" name="location" value="{{ job.location }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Job Type</label>
+      <input class="form-control" name="job_type" value="{{ job.job_type }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Salary</label>
+      <input class="form-control" name="salary" value="{{ job.salary }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Skills</label>
+      <input class="form-control" name="skills" value="{{ job.skills }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Tags</label>
+      <input class="form-control" name="tags" value="{{ job.tags }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" name="description" rows="6">{{ job.description }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Replace Company Logo (optional)</label>
+      {% if job.logo_filename %}
+        <div class="mb-2">
+          <img src="{{ url_for('uploaded_file', filename=job.logo_filename) }}" alt="logo" style="max-width:140px; display:block;">
+        </div>
+      {% endif %}
+      <input class="form-control" type="file" name="logo" accept="image/*">
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save Changes</button>
+    <a class="btn btn-secondary ms-2" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

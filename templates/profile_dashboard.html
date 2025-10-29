@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Dashboard - JobConnect Pro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #f8f9fa; }
+    .sidebar { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); height: 100%; }
+    .sidebar a { display: block; margin: 10px 0; font-weight: 500; color: #333; text-decoration: none; }
+    .sidebar a.active { color: #0048ff; font-weight: 600; }
+    .card-summary { border-radius: 12px; padding: 20px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.08); text-align: center; }
+    .card-job { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    .badge { font-size: 0.8rem; }
+    .btn-primary { background-color: #0048ff; border:none; border-radius:30px; padding:6px 18px; }
+    .btn-primary:hover { background-color: #003ae0; }
+  </style>
+</head>
+<body>
+
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- Sidebar -->
+    <div class="col-lg-3">
+      <div class="sidebar sticky-top">
+        <h5 class="mb-3">Profile Menu</h5>
+        <a href="{{ url_for('profile_dashboard') }}" class="{% if request.path == '/profile/dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('profile_posted_jobs') }}" class="{% if request.path == '/profile/posted' %}active{% endif %}">Posted Jobs</a>
+        <a href="{{ url_for('profile_settings') }}" class="{% if request.path == '/profile/settings' %}active{% endif %}">Settings</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="col-lg-9">
+      <h3 class="mb-4">Welcome, {{ user.name }}</h3>
+
+      <!-- Summary Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="card-summary">
+            <h5>Applied Jobs</h5>
+            <p class="fs-4 fw-bold">{{ applied_jobs|length }}</p>
+          </div>
+        </div>
+        {% if user.role == 'employer' %}
+        <div class="col-md-4">
+          <div class="card-summary">
+            <h5>Posted Jobs</h5>
+            <p class="fs-4 fw-bold">{{ posted_jobs|length }}</p>
+          </div>
+        </div>
+        {% endif %}
+        <div class="col-md-4">
+          <div class="card-summary">
+            <h5>Profile Completeness</h5>
+            <p class="fs-4 fw-bold">85%</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Applied Jobs List -->
+      <h5 class="mb-3">Applied Jobs</h5>
+      {% if applied_jobs %}
+        {% for job in applied_jobs %}
+          <div class="card-job">
+            <div class="d-flex align-items-start justify-content-between">
+              <div>
+                <h6>{{ job.title }}</h6>
+                <p class="mb-1 text-muted">{{ job.company }} • {{ job.location }}</p>
+                <div>
+                  {% for tag in (job.skills or '').split(',') if tag.strip() %}
+                    <span class="badge bg-primary text-white me-1 mb-1">{{ tag.strip() }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="text-end">
+                <span class="text-success fw-bold">{{ job.salary or '' }}</span><br>
+                <a href="#" class="btn btn-primary btn-sm mt-2">View Job</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted">You have not applied to any jobs yet.</p>
+      {% endif %}
+
+      {% if user.role == 'employer' %}
+      <!-- Posted Jobs List -->
+      <h5 class="mt-5 mb-3">Posted Jobs</h5>
+      {% if posted_jobs %}
+        {% for job in posted_jobs %}
+          <div class="card-job">
+            <div class="d-flex align-items-start justify-content-between">
+              <div>
+                <h6>{{ job.title }}</h6>
+                <p class="mb-1 text-muted">{{ job.location }} • {{ job.job_type }}</p>
+                <div>
+                  {% for tag in (job.skills or '').split(',') if tag.strip() %}
+                    <span class="badge bg-secondary text-white me-1 mb-1">{{ tag.strip() }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="text-end">
+                <span class="text-success fw-bold">{{ job.salary or '' }}</span><br>
+                <a href="#" class="btn btn-primary btn-sm mt-2">View Applicants</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted">You have not posted any jobs yet.</p>
+      {% endif %}
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

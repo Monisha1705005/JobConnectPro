@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+  <h2>Delete Job</h2>
+  <div class="card p-3 mb-3">
+    <h5 class="card-title">{{ job.title }}</h5>
+    <h6 class="card-subtitle mb-2 text-muted">{{ job.company }} — {{ job.location or 'N/A' }}</h6>
+    {% if job.logo_filename %}
+      <img src="{{ url_for('uploaded_file', filename=job.logo_filename) }}" alt="logo" style="max-width:120px" class="mb-2">
+    {% endif %}
+    <p class="card-text">{{ job.description[:300] ~ ('...' if job.description|length > 300 else '') }}</p>
+  </div>
+
+  <form method="POST" action="{{ url_for('delete_job', job_id=job.id) }}">
+    <div class="mb-3">
+      <p class="text-danger">Are you sure you want to permanently delete this job?</p>
+    </div>
+    <button type="submit" class="btn btn-danger">Yes, delete job</button>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>
+{% endblock

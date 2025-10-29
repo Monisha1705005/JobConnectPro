@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Home - JobConnect Pro{% endblock %}
+
+{% block hero %}
+<!-- 🌄 HERO SECTION -->
+<section class="hero d-flex align-items-center justify-content-center text-center position-relative overflow-hidden" 
+style="
+  min-height: 90vh;
+  color: #fff;
+  background: linear-gradient(to bottom right, rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;">
+  
+  <div class="container position-relative z-2">
+    <h1 class="display-4 fw-bold mb-3 animate__animated animate__fadeInDown">Find Your Dream Career</h1>
+    <p class="lead mb-4 animate__animated animate__fadeInUp animate__delay-1s">
+      Connect with top employers, discover amazing opportunities, and build your future with our AI-powered job platform.
+    </p>
+
+    <form class="d-flex justify-content-center flex-wrap gap-2 mt-4" action="{{ url_for('jobs') }}" method="get">
+      <input type="text" name="title" placeholder="Job title or keyword" class="form-control" style="width:220px; border-radius:30px;">
+      <input type="text" name="location" placeholder="Location" class="form-control" style="width:220px; border-radius:30px;">
+      <select name="category" class="form-select" style="width:220px; border-radius:30px;">
+        <option>All Categories</option>
+        <option>IT</option>
+        <option>Finance</option>
+        <option>Marketing</option>
+        <option>Healthcare</option>
+      </select>
+      <button type="submit" class="btn btn-primary rounded-pill px-4">Search Jobs</button>
+    </form>
+
+    <div class="mt-4">
+      <a href="{{ url_for('jobs') }}" class="btn btn-outline-light rounded-pill px-4 me-2">Browse Jobs</a>
+      <a href="{{ url_for('post_job') }}" class="btn btn-outline-light rounded-pill px-4">Post a Job</a>
+    </div>
+  </div>
+
+  <!-- Soft fade overlay -->
+  <div class="position-absolute bottom-0 start-0 w-100" style="height:120px; background:linear-gradient(to top, #fff, transparent);"></div>
+</section>
+{% endblock %}
+
+{% block content %}
+
+<!-- 📊 STATS SECTION -->
+<section class="stats py-5 text-center bg-light">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-3"><h3 class="fw-bold text-primary">50,000+</h3><p>Active Jobs</p></div>
+      <div class="col-md-3"><h3 class="fw-bold text-primary">25,000+</h3><p>Companies</p></div>
+      <div class="col-md-3"><h3 class="fw-bold text-primary">500,000+</h3><p>Job Seekers</p></div>
+      <div class="col-md-3"><h3 class="fw-bold text-primary">15,000+</h3><p>Successful Hires</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 🌟 FEATURED JOBS -->
+<section class="featured-jobs py-5 position-relative text-light" 
+style="background: url('https://images.unsplash.com/photo-1560264418-c4445382edbc?auto=format&fit=crop&w=1600&q=80') center/cover;">
+  <div class="overlay position-absolute top-0 start-0 w-100 h-100" style="background:rgba(0,0,0,0.6);"></div>
+  <div class="container position-relative text-center">
+    <h2 class="fw-bold mb-3 display-6">🔥 Featured Job Opportunities</h2>
+    <p class="text-light mb-5">Handpicked career opportunities from top companies — updated daily!</p>
+
+    <div class="row g-4 justify-content-center">
+      {% for job in [
+        {"title":"Software Engineer","company":"Google • Bengaluru","type":"Full-Time","mode":"Remote","img":"photo-1521737604893-d14cc237f11d"},
+        {"title":"Frontend Developer","company":"Microsoft • Hyderabad","type":"Contract","mode":"On-site","img":"photo-1498050108023-c5249f4df085"},
+        {"title":"Data Analyst","company":"Amazon • Chennai","type":"Full-Time","mode":"Hybrid","img":"photo-1553877522-43269d4ea984"}
+      ] %}
+      <div class="col-md-4">
+        <div class="card border-0 shadow-lg h-100 job-card" style="border-radius: 16px; overflow: hidden; transition: transform .3s;">
+          <img src="https://images.unsplash.com/{{ job.img }}?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="{{ job.title }}">
+          <div class="card-body bg-light text-dark text-start">
+            <h5 class="fw-bold">{{ job.title }}</h5>
+            <p class="text-muted mb-1">{{ job.company }}</p>
+            <p><span class="badge bg-success">{{ job.type }}</span> <span class="badge bg-info text-dark">{{ job.mode }}</span></p>
+            <a href="#" class="btn btn-primary w-100 rounded-pill">Apply Now</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 🪜 3 EASY STEPS -->
+<section class="steps py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-5 text-dark">Get Started in 3 Easy Steps</h2>
+    <div class="row g-4">
+      {% for step in [
+        {"img":"photo-1522202176988-66273c2fd55f","title":"Post a Job","text":"Tell us what you need in a candidate — it only takes 5 minutes."},
+        {"img":"photo-1521737604893-d14cc237f11d","title":"Get Verified","text":"Our team ensures genuine employers post authentic jobs."},
+        {"img":"photo-1521791136064-7986c2920216","title":"Get Calls & Hire","text":"Receive qualified candidates and hire faster than ever."}
+      ] %}
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 hover-lift">
+          <img src="https://images.unsplash.com/{{ step.img }}?auto=format&fit=crop&w=1470&q=80" 
+               class="card-img-top" style="height:230px; object-fit:cover;">
+          <div class="card-body">
+            <h5 class="fw-bold">{{ step.title }}</h5>
+            <p class="text-muted">{{ step.text }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <a href="{{ url_for('post_job') }}" class="btn btn-primary btn-lg rounded-pill mt-5 px-4">Post a Job</a>
+  </div>
+</section>
+
+<!-- 💬 TESTIMONIALS -->
+<section class="reviews py-5" style="background: #f8f9fa;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-5">What Employers Say</h2>
+    <div class="row g-4">
+      {% for review in [
+        {"name":"Michael Anderson","role":"HR Manager, TechNova","img":"photo-1595152772835-219674b2a8a6","text":"JobConnect helped us find top developers within a week!","rating":"★★★★★"},
+        {"name":"Priya Sharma","role":"Founder, BrightMark","img":"photo-1607746882042-944635dfe10e","text":"The platform’s AI-matching works perfectly for marketing hires.","rating":"★★★★★"},
+        {"name":"David Lee","role":"CTO, CloudSync Labs","img":"photo-1554151228-14d9def656e4","text":"Verified candidates made hiring 2x faster.","rating":"★★★★★"}
+      ] %}
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 h-100 text-start">
+          <div class="d-flex align-items-center mb-3">
+            <img src="https://images.unsplash.com/{{ review.img }}?auto=format&fit=crop&w=80&q=80" class="rounded-circle me-3" width="60" height="60">
+            <div>
+              <h6 class="fw-bold mb-0">{{ review.name }}</h6>
+              <small class="text-muted">{{ review.role }}</small>
+            </div>
+          </div>
+          <p class="text-muted">“{{ review.text }}”</p>
+          <div class="text-warning">{{ review.rating }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <a href="{{ url_for('join_employee') }}" class="btn btn-outline-primary btn-lg rounded-pill mt-5 px-4">Join as Employer</a>
+  </div>
+</section>
+
+<!-- 💡 WHY CHOOSE US -->
+<section class="why-choose py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-5">Why Choose JobConnect Pro?</h2>
+    <div class="row g-4">
+      {% for card in [
+          {"img":"https://cdn-icons-png.flaticon.com/512/3135/3135715.png","title":"Verified Employers","text":"All job postings come from genuine and verified companies you can trust."},
+          {"img":"https://cdn-icons-png.flaticon.com/512/2922/2922561.png","title":"Easy Application","text":"Apply to jobs directly through our portal with a simple and fast process."},
+          {"img":"https://cdn-icons-png.flaticon.com/512/906/906175.png","title":"Career Opportunities","text":"Discover a wide range of jobs across industries and locations."}     
+           ] %}
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded shadow-sm hover-lift h-100">
+          <img src="https://cdn-icons-png.flaticon.com/512/{{ card.img }}.png" alt="" width="70" class="mb-3">
+          <h5 class="fw-bold">{{ card.title }}</h5>
+          <p class="text-muted">{{ card.text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 🚀 Call to Action Section --> <section class="cta-section text-center text-white py-5" 
+ style="background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1557804506-669a67965ba0') center/cover no-repeat;"> 
+ <div class="container py-5"> 
+  <h2 class="fw-bold mb-3 display-6">Ready to Take the Next Step?</h2> 
+  <p class="lead mb-4">Join thousands of professionals who found their dream jobs with JobConnect Pro.</p>
+   <div class="d-flex justify-content-center flex-wrap gap-3"> 
+    <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg px-4 py-2">Get Started Free</a>
+     <a href="{{ url_for('post_job') }}" class="btn btn-outline-light btn-lg px-4 py-2">For Employers</a>
+    </div> 
+  </div> 
+</section> 
+{% endblock %}
+
+

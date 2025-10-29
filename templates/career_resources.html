@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Resources</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: 'Poppins', sans-serif; background: #f4f6f9; }
+.container { margin-top: 50px; }
+.card-custom { border-radius: 12px; padding: 20px; box-shadow:0 4px 15px rgba(0,0,0,0.08); margin-bottom: 20px; background: #fff; }
+.card-custom h5 { font-weight: 600; }
+.card-custom ul { padding-left: 20px; }
+.card-custom li { margin-bottom: 8px; }
+.card-custom a { text-decoration: none; color: #0048ff; }
+.card-custom a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2 class="text-center fw-bold mb-5">Career Resources</h2>
+
+  <div class="row">
+    {% for category, items in resources.items() %}
+    <div class="col-md-4">
+      <div class="card-custom">
+        <h5>{{ category }}</h5>
+        <ul>
+          {% for item in items %}
+          <li><a href="{{ item.link }}" target="_blank">✅ {{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

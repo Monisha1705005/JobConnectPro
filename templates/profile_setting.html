@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Settings - JobConnect Pro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #f8f9fa; }
+    .sidebar { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); height: 100%; }
+    .sidebar a { display: block; margin: 10px 0; font-weight: 500; color: #333; text-decoration: none; }
+    .sidebar a.active { color: #0048ff; font-weight: 600; }
+    .card-settings { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+    .form-control, .form-select { border-radius: 8px; }
+    .btn-save { background: #0048ff; color: #fff; border-radius: 30px; padding: 8px 25px; font-weight: 600; }
+    .btn-save:hover { background: #003ae0; }
+  </style>
+</head>
+<body>
+
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- Sidebar -->
+    <div class="col-lg-3">
+      <div class="sidebar sticky-top">
+        <h5 class="mb-3">Profile Menu</h5>
+        <a href="{{ url_for('profile_dashboard') }}" class="{% if request.path == '/profile/dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('profile_posted_jobs') }}" class="{% if request.path == '/profile/posted' %}active{% endif %}">Posted Jobs</a>
+        <a href="{{ url_for('profile_settings') }}" class="{% if request.path == '/profile/settings' %}active{% endif %}">Settings</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </div>
+
+    <!-- Settings Form -->
+    <div class="col-lg-9">
+      <div class="card-settings">
+        <h4 class="mb-4">Account Settings</h4>
+        <form method="POST" action="{{ url_for('profile_settings') }}" enctype="multipart/form-data">
+
+          <!-- Name -->
+          <div class="mb-3">
+            <label for="name" class="form-label fw-bold">Full Name</label>
+            <input type="text" class="form-control" id="name" name="name" value="{{ user.name }}" required>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label fw-bold">Email Address</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-3">
+            <label for="phone" class="form-label fw-bold">Phone</label>
+            <input type="text" class="form-control" id="phone" name="phone" value="{{ user.phone or '' }}">
+          </div>
+
+          <!-- Role -->
+          <div class="mb-3">
+            <label for="role" class="form-label fw-bold">Role</label>
+            <select class="form-select" id="role" name="role">
+              <option value="jobseeker" {% if user.role == 'jobseeker' %}selected{% endif %}>Job Seeker</option>
+              <option value="employer" {% if user.role == 'employer' %}selected{% endif %}>Employer</option>
+            </select>
+          </div>
+
+          <!-- Profile Picture -->
+          <div class="mb-3">
+            <label for="profile_pic" class="form-label fw-bold">Profile Picture</label>
+            <input type="file" class="form-control" id="profile_pic" name="profile_pic" accept="image/*">
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label fw-bold">Password</label>
+            <input type="password" class="form-control" id="password" name="password" placeholder="Enter new password">
+            <small class="text-muted">Leave blank to keep current password</small>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-save mt-3">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

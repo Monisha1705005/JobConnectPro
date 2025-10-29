@@ -1,0 +1,16 @@
+<h2>Manage Statistics</h2>
+<form method="POST">
+  <label>Active Jobs</label>
+  <input type="number" name="active_jobs" value="{{ stats.active_jobs }}" required><br>
+
+  <label>Companies</label>
+  <input type="number" name="companies" value="{{ stats.companies }}" required><br>
+
+  <label>Job Seekers</label>
+  <input type="number" name="job_seekers" value="{{ stats.job_seekers }}" required><br>
+
+  <label>Successful Hires</label>
+  <input type="number" name="successful_hires" value="{{ stats.successful_hires }}" required><br>
+
+  <button type="submit">Update Stats</button>
+</form>
